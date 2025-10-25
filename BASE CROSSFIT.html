@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="ANSI">
+<title>La Base CrossFit</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f5f7fa;margin:0;padding:20px}
+.container{max-width:700px;margin:0 auto;padding:20px}
+.vista{display:none}
+.vista.activa{display:block}
+
+/* FONDO CON LOGO */
+.cliente-card{
+    background:white;
+    padding:40px 20px;
+    border-radius:20px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.2);
+    text-align:center;
+    margin-top:20px;
+    position:relative;
+    min-height:600px;
+}
+.cliente-card::before{
+    content:'';
+    position:absolute;
+    top:20px;
+    left:20px;
+    right:20px;
+    bottom:20px;
+    background:url('https://i.imgur.com/LogoBaseCrossFit.png') no-repeat center;
+    background-size:contain;
+    opacity:0.1;
+    z-index:-1;
+}
+
+.nombre-box{
+    font-size:48px;
+    font-weight:bold;
+    color:#000;
+    margin:20px 0;
+    text-transform:uppercase;
+    line-height:1.2;
+    position:relative;
+    z-index:2;
+}
+.cliente-card p{
+    font-size:28px;
+    color:#333;
+    margin:25px 0;
+    line-height:1.4;
+    position:relative;
+    z-index:2;
+}
+input,select,button{
+    width:100%;
+    padding:18px;
+    margin:15px 0;
+    box-sizing:border-box;
+    border-radius:12px;
+    font-size:24px;
+    text-align:center;
+    position:relative;
+    z-index:2;
+}
+input,select{
+    border:3px solid #3498db;
+    font-weight:bold;
+}
+button.entrar{
+    background:#e74c3c;
+    color:white;
+    border:none;
+    font-weight:bold;
+    font-size:28px;
+    padding:20px;
+    border-radius:15px;
+}
+button.admin-link{
+    background:#3498db;
+    color:white;
+    border:none;
+    font-size:20px;
+    padding:15px;
+    border-radius:10px;
+    margin-top:30px;
+}
+
+/* MENSAJE DE BIENVENIDA */
+.mensaje-bienvenida{
+    background:#e6ffe6;
+    border:4px solid #27ae60;
+    border-radius:20px;
+    padding:30px;
+    margin-top:20px;
+    text-align:center;
+    position:relative;
+    z-index:2;
+}
+.mensaje-bienvenida h2{
+    color:#27ae60;
+    font-size:42px;
+    margin:0 0 20px 0;
+    font-weight:bold;
+}
+.mensaje-bienvenida p{
+    color:#000;
+    margin:12px 0;
+    font-size:26px;
+    line-height:1.4;
+    font-weight:bold;
+}
+.foto-bienvenida{
+    width:100px;
+    height:100px;
+    border-radius:50%;
+    object-fit:cover;
+    margin:15px auto;
+    display:block;
+    position:relative;
+    z-index:2;
+}
+
+/* MENSAJE DE VENCIMIENTO */
+.mensaje-vencido{
+    background:#fff0f0;
+    border:4px solid #e74c3c;
+    border-radius:20px;
+    padding:30px;
+    margin-top:20px;
+    text-align:center;
+    position:relative;
+    z-index:2;
+}
+.mensaje-vencido h2{
+    color:#e74c3c;
+    font-size:42px;
+    margin:0 0 20px 0;
+    font-weight:bold;
+}
+.mensaje-vencido p{
+    color:#000;
+    margin:12px 0;
+    font-size:26px;
+    line-height:1.4;
+    font-weight:bold;
+}
+.mensaje-vencido strong{
+    color:#c0392b;
+    font-size:28px;
+}
+
+/* ADMIN */
+.card{
+    background:white;
+    padding:20px;
+    margin:15px 0;
+    border-radius:10px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+    position:relative;
+    z-index:2;
+}
+button{
+    background:#3498db;
+    color:white;
+    border:none;
+    padding:8px 12px;
+    border-radius:4px;
+    cursor:pointer;
+    margin-right:6px;
+    margin-top:6px;
+    font-size:14px;
+}
+button:hover{background:#2980b9}
+button.exportar{background:#9b59b6}
+button.exportar:hover{background:#8e44ad}
+button.whatsapp{background:#25D366}
+button.whatsapp:hover{background:#128C7E}
+
+/* BOTONES ESPECIALES */
+button.corregir-nombre{
+    background:#f39c12;
+    color:white;
+    font-size:14px;
+    padding:8px 12px;
+    border-radius:4px;
+    margin:2px;
+}
+button.corregir-nombre:hover{
+    background:#e67e22;
+}
+button.corregir-telefono{
+    background:#95a5a6;
+    color:white;
+    font-size:14px;
+    padding:8px 12px;
+    border-radius:4px;
+    margin:2px;
+}
+button.corregir-telefono:hover{
+    background:#7f8c8d;
+}
+button.corregir-coach{
+    background:#e67e22;
+    color:white;
+    font-size:14px;
+    padding:8px 12px;
+    border-radius:4px;
+    margin:2px;
+}
+button.corregir-coach:hover{
+    background:#d35400;
+}
+button.corregir-plan{
+    background:#8e44ad;
+    color:white;
+    font-size:14px;
+    padding:8px 12px;
+    border-radius:4px;
+    margin:2px;
+}
+button.corregir-plan:hover{
+    background:#7d3c98;
+}
+button.corregir-fecha-inicio{
+    background:#3498db;
+    color:white;
+    font-size:14px;
+    padding:8px 12px;
+    border-radius:4px;
+    margin:2px;
+}
+button.corregir-fecha-inicio:hover{
+    background:#2980b9;
+}
+button.corregir-foto{
+    background:#27ae60;
+    color:white;
+    font-size:14px;
+    padding:8px 12px;
+    border-radius:4px;
+    margin:2px;
+}
+button.corregir-foto:hover{
+    background:#219653;
+}
+button.ver-historial{
+    background:#9b59b6;
+    color:white;
+    font-size:14px;
+    padding:8px 12px;
+    border-radius:4px;
+    margin:2px;
+}
+button.ver-historial:hover{
+    background:#8e44ad;
+}
+button.renovar-con-clave{
+    background:#e74c3c;
+    color:white;
+    font-size:14px;
+    padding:8px 12px;
+    border-radius:4px;
+    margin:2px;
+}
+button.renovar-con-clave:hover{
+    background:#c0392b;
+}
+.vencido{border-left:4px solid red;background:#fff0f0}
+.activo{border-left:4px solid green;background:#f0fff0}
+.foto-perfil{width:50px;height:50px;border-radius:50%;object-fit:cover;margin-right:15px;vertical-align:middle}
+.miembro{padding:15px;border-bottom:1px solid #eee;display:flex;align-items:center}
+.miembro:last-child{border-bottom:none}
+.datos-miembro{flex:1}
+.acciones{text-align:right;margin-left:15px}
+.msg{padding:10px;margin-top:10px;border-radius:4px}
+.error{background:#ffe6e6;color:#c0392b}
+.success{background:#e6ffe6;color:#27ae60}
+.login-card{background:white;padding:30px;border-radius:16px;box-shadow:0 6px 20px rgba(0,0,0,0.1);text-align:center}
+.valoracion-form{background:#f8f9fa;padding:15px;border-radius:8px;margin-top:15px}
+.historial-container{
+    background:#f8f9fa;
+    padding:15px;
+    border-radius:8px;
+    margin-top:10px;
+    max-height:200px;
+    overflow-y:auto;
+}
+.historial-item{
+    padding:5px;
+    border-bottom:1px solid #ddd;
+}
+.historial-item:last-child{
+    border-bottom:none;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<div id="vista-cliente" class="vista activa">
+<div class="cliente-card">
+<div class="nombre-box">BIENVENIDO A LA BASE CROSSFIT</div>
+<p>Ingresa tu telefono o codigo de huella</p>
+<input type="text" id="telefono-cliente" placeholder="Telefono o codigo de huella" autocomplete="off">
+<button class="entrar" onclick="registrarEntradaCliente()">Registrar Entrada</button>
+<button class="admin-link" onclick="mostrarVista('login')">ACCESO STAFF</button>
+<div id="mensaje-cliente"></div>
+</div>
+</div>
+
+<div id="vista-login" class="vista">
+<div class="login-card">
+<h2>ACCESO DE STAFF</h2>
+<p>Ingresa la contrasena para acceder al panel de administracion</p>
+<input type="password" id="password" placeholder="Contrasena">
+<button class="entrar" onclick="accederAdmin()">Ingresar</button>
+<button class="admin-link" onclick="mostrarVista('cliente')">VOLVER</button>
+<div id="mensaje-login"></div>
+</div>
+</div>
+
+<div id="vista-admin" class="vista">
+<div class="card">
+<h2>PANEL DE ADMINISTRACION</h2>
+<button class="admin-link" onclick="cerrarSesion()">CERRAR SESION</button>
+<button class="exportar" onclick="exportarCSV()">EXPORTAR A CSV</button>
+<button class="exportar" onclick="crearRespaldo()">CREAR RESPALDO</button>
+</div>
+
+<div class="card">
+<h3>REGISTRAR NUEVO MIEMBRO</h3>
+<input type="text" id="nombre" placeholder="Nombre completo">
+<input type="tel" id="telefono" placeholder="Telefono (solo numeros)">
+<input type="text" id="codigo-huella" placeholder="Codigo de huella (opcional)">
+<select id="coach">
+<option value="">-- Selecciona un coach --</option>
+<option value="Base CrossFit">Base CrossFit</option>
+<option value="Yoarzinho Coach">Yoarzinho Coach</option>
+</select>
+<select id="plan">
+<option value="">-- Selecciona un plan --</option>
+<option value="elite">Elite (30 dias)</option>
+<option value="premium">Premium (30 dias)</option>
+<option value="basico_tonificar">Basico tonificar (30 dias)</option>
+<option value="basico_bajar">Basico para bajar (30 dias)</option>
+<option value="aumento_masa">Aumento masa muscular (30 dias)</option>
+<option value="solo_te">Solo te (30 dias)</option>
+<option value="solo_entreno">Solo entreno (30 dias)</option>
+<option value="producto_cerrado">Plan producto cerrado (30 dias)</option>
+<option value="detox">Plan DETOX (15 dias)</option>
+<option value="personalizado">Personalizado</option>
+</select>
+<input type="date" id="fecha-vencimiento" placeholder="Fecha de vencimiento" style="display:none;">
+<input type="url" id="foto" placeholder="URL de la foto (opcional)">
+
+<button type="button" onclick="toggleValoracion()">AGREGAR VALORACION INICIAL</button>
+<div id="form-valoracion" class="valoracion-form" style="display:none;">
+<h4>VALORACION INICIAL</h4>
+<input type="number" id="peso" placeholder="Peso (kg)" step="0.1">
+<input type="number" id="imc" placeholder="IMC" step="0.1">
+<input type="number" id="grasa" placeholder="Grasa (%)" step="0.1">
+<input type="number" id="musculo" placeholder="Musculo (%)" step="0.1">
+<input type="number" id="bmr" placeholder="BMR (kcal)">
+<input type="number" id="edad_met" placeholder="Edad metabolica">
+<input type="number" id="grasa_visc" placeholder="Grasa visceral">
+</div>
+
+<button onclick="registrarMiembro()">GUARDAR MIEMBRO</button>
+<div id="mensaje-admin"></div>
+</div>
+
+<div class="card">
+<h3>MIEMBROS REGISTRADOS</h3>
+<div id="lista-miembros"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<script>
+// Configuracion basica
+var CONTRASENA_ADMIN = "Neiva1234";
+var CLAVE_RENOVACION = "Kerenya4321@"; // Clave para renovar membresía
+
+var DURACION_PLANES = {
+    elite: 30, 
+    premium: 30, 
+    basico_tonificar: 30, 
+    basico_bajar: 30,
+    aumento_masa: 30, 
+    solo_te: 30, 
+    solo_entreno: 30,
+    producto_cerrado: 30, 
+    detox: 15
+};
+
+var NOMBRES_PLANES = {
+    elite: "Elite", 
+    premium: "Premium", 
+    basico_tonificar: "Basico tonificar",
+    basico_bajar: "Basico para bajar", 
+    aumento_masa: "Aumento masa muscular",
+    solo_te: "Solo te", 
+    solo_entreno: "Solo entreno",
+    producto_cerrado: "Plan producto cerrado", 
+    detox: "Plan DETOX",
+    personalizado: "Personalizado"
+};
+
+// Funciones basicas
+function hoy() {
+    return new Date().toISOString().split('T')[0];
+}
+
+function calcularVencimiento(dias) {
+    var hoy = new Date();
+    hoy.setDate(hoy.getDate() + dias);
+    return hoy.toISOString().split('T')[0];
+}
+
+function estaVencido(fechaVencimiento) {
+    return new Date(fechaVencimiento) < new Date();
+}
+
+function cargarMiembros() {
+    return JSON.parse(localStorage.getItem('miembros') || '[]');
+}
+
+function guardarMiembros(miembros) {
+    localStorage.setItem('miembros', JSON.stringify(miembros));
+}
+
+function cargarAsistencias() {
+    return JSON.parse(localStorage.getItem('asistencias') || '[]');
+}
+
+function guardarAsistencias(asistencias) {
+    localStorage.setItem('asistencias', JSON.stringify(asistencias));
+}
+
+// Respaldos
+function crearRespaldo() {
+    var miembros = cargarMiembros();
+    var asistencias = cargarAsistencias();
+    var respaldo = {
+        fecha: hoy(),
+        miembros: miembros,
+        asistencias: asistencias
+    };
+    var claveRespaldo = 'respaldo_' + hoy();
+    localStorage.setItem(claveRespaldo, JSON.stringify(respaldo));
+    var claves = Object.keys(localStorage).filter(k => k.startsWith('respaldo_'));
+    if (claves.length > 7) {
+        claves.sort().slice(0, claves.length - 7).forEach(k => localStorage.removeItem(k));
+    }
+    alert('Respaldo creado: ' + claveRespaldo);
+}
+
+function restaurarRespaldo(fecha) {
+    var clave = 'respaldo_' + fecha;
+    var datos = localStorage.getItem(clave);
+    if (datos) {
+        var respaldo = JSON.parse(datos);
+        guardarMiembros(respaldo.miembros);
+        guardarAsistencias(respaldo.asistencias);
+        renderLista();
+        alert('Datos restaurados desde el respaldo');
+    }
+}
+
+// Navegacion
+function mostrarVista(vista) {
+    var vistas = document.querySelectorAll('.vista');
+    for (var i = 0; i < vistas.length; i++) {
+        vistas[i].classList.remove('activa');
+    }
+    if (vista === 'cliente') {
+        document.getElementById('vista-cliente').classList.add('activa');
+    } else if (vista === 'login') {
+        document.getElementById('vista-login').classList.add('activa');
+        document.getElementById('password').value = '';
+        document.getElementById('mensaje-login').innerHTML = '';
+    } else if (vista === 'admin') {
+        document.getElementById('vista-admin').classList.add('activa');
+        renderLista();
+    }
+}
+
+function accederAdmin() {
+    var pass = document.getElementById('password').value;
+    var msg = document.getElementById('mensaje-login');
+    if (pass === CONTRASENA_ADMIN) {
+        mostrarVista('admin');
+    } else {
+        msg.innerHTML = '<p class="error">Contrasena incorrecta</p>';
+    }
+}
+
+function cerrarSesion() {
+    mostrarVista('cliente');
+}
+
+// Cliente: Registro de entrada
+function registrarEntradaCliente() {
+    var input = document.getElementById('telefono-cliente').value.trim();
+    var msgDiv = document.getElementById('mensaje-cliente');
+    
+    if (!input) {
+        msgDiv.innerHTML = '<p class="error" style="font-size:24px;">Ingresa tu telefono o codigo de huella</p>';
+        return;
+    }
+
+    var miembros = cargarMiembros();
+    var miembro = null;
+    var telefono = null;
+
+    if (/^\d+$/.test(input)) {
+        for (var i = 0; i < miembros.length; i++) {
+            if (miembros[i].telefono === input) {
+                miembro = miembros[i];
+                telefono = input;
+                break;
+            }
+        }
+    }
+
+    if (!miembro) {
+        for (var j = 0; j < miembros.length; j++) {
+            if (miembros[j].codigoHuella === input) {
+                miembro = miembros[j];
+                telefono = miembro.telefono;
+                break;
+            }
+        }
+    }
+
+    if (!miembro) {
+        msgDiv.innerHTML = '<p class="error" style="font-size:24px;">Telefono o codigo no registrado</p>';
+        return;
+    }
+
+    if (estaVencido(miembro.fechaVencimiento)) {
+        msgDiv.innerHTML = `
+          <div class="mensaje-vencido">
+            <h2>DEBES RENOVAR TU MEMBRESIA</h2>
+            <p>Hola <strong>` + miembro.nombre + `</strong>,</p>
+            <p>Tu plan <strong>` + (NOMBRES_PLANES[miembro.plan] || miembro.plan) + `</strong> vencio el <strong>` + miembro.fechaVencimiento + `</strong>.</p>
+            <p>Por favor, habla con el staff para renovar y seguir entrenando</p>
+          </div>
+        `;
+        return;
+    }
+
+    var asistencias = cargarAsistencias();
+    var yaAsistio = false;
+    for (var k = 0; k < asistencias.length; k++) {
+        if (asistencias[k].telefono === telefono && asistencias[k].fecha === hoy()) {
+            yaAsistio = true;
+            break;
+        }
+    }
+    
+    if (yaAsistio) {
+        msgDiv.innerHTML = '<p class="success" style="font-size:28px;">Ya registraste tu entrada hoy, ' + miembro.nombre + '!</p>';
+    } else {
+        asistencias.push({ telefono: telefono, fecha: hoy() });
+        guardarAsistencias(asistencias);
+        
+        // Mostrar mensaje de bienvenida con foto
+        var mensajeBienvenida = `
+          <div class="mensaje-bienvenida">
+            <img src="` + (miembro.foto || '') + `" class="foto-bienvenida" onerror="this.style.display='none'">
+            <h2>Bienvenido ` + miembro.nombre + `</h2>
+            <p>Hoy es un día para seguir sumando a tu proceso de transformación.</p>
+          </div>
+        `;
+        msgDiv.innerHTML = mensajeBienvenida;
+    }
+    
+    document.getElementById('telefono-cliente').value = '';
+}
+
+// Admin: Valoracion
+function toggleValoracion() {
+    var form = document.getElementById('form-valoracion');
+    if (form.style.display === 'none') {
+        form.style.display = 'block';
+    } else {
+        form.style.display = 'none';
+    }
+}
+
+// Admin: Registrar Miembro
+function registrarMiembro() {
+    var nombre = document.getElementById('nombre').value.trim();
+    var telefono = document.getElementById('telefono').value.trim();
+    var codigoHuella = document.getElementById('codigo-huella').value.trim();
+    var coach = document.getElementById('coach').value;
+    var plan = document.getElementById('plan').value;
+    var foto = document.getElementById('foto').value.trim();
+    var msg = document.getElementById('mensaje-admin');
+
+    if (!nombre || !telefono || !coach || !plan) {
+        msg.innerHTML = '<p class="error">Completa todos los campos obligatorios</p>';
+        return;
+    }
+
+    var miembros = cargarMiembros();
+    for (var i = 0; i < miembros.length; i++) {
+        if (miembros[i].telefono === telefono) {
+            msg.innerHTML = '<p class="error">Este telefono ya esta registrado</p>';
+            return;
+        }
+    }
+
+    var fechaVencimiento;
+    if (plan === 'personalizado') {
+        fechaVencimiento = document.getElementById('fecha-vencimiento').value;
+        if (!fechaVencimiento) {
+            msg.innerHTML = '<p class="error">Selecciona una fecha de vencimiento</p>';
+            return;
+        }
+    } else {
+        fechaVencimiento = calcularVencimiento(DURACION_PLANES[plan]);
+    }
+
+    var miembro = {
+        nombre: nombre,
+        telefono: telefono,
+        codigoHuella: codigoHuella || null,
+        coach: coach,
+        plan: plan,
+        foto: foto || '',
+        fechaInicio: hoy(),
+        fechaVencimiento: fechaVencimiento
+    };
+
+    var peso = document.getElementById('peso').value;
+    if (peso) {
+        miembro.valoracion = {
+            peso: parseFloat(peso),
+            imc: parseFloat(document.getElementById('imc').value) || null,
+            grasa: parseFloat(document.getElementById('grasa').value) || null,
+            musculo: parseFloat(document.getElementById('musculo').value) || null,
+            bmr: parseInt(document.getElementById('bmr').value) || null,
+            edadMetabolica: parseInt(document.getElementById('edad_met').value) || null,
+            grasaVisceral: parseInt(document.getElementById('grasa_visc').value) || null
+        };
+    }
+
+    miembros.push(miembro);
+    guardarMiembros(miembros);
+
+    // Limpiar formulario
+    document.getElementById('nombre').value = '';
+    document.getElementById('telefono').value = '';
+    document.getElementById('codigo-huella').value = '';
+    document.getElementById('coach').value = '';
+    document.getElementById('plan').value = '';
+    document.getElementById('foto').value = '';
+    document.getElementById('peso').value = '';
+    document.getElementById('imc').value = '';
+    document.getElementById('grasa').value = '';
+    document.getElementById('musculo').value = '';
+    document.getElementById('bmr').value = '';
+    document.getElementById('edad_met').value = '';
+    document.getElementById('grasa_visc').value = '';
+    document.getElementById('form-valoracion').style.display = 'none';
+    document.getElementById('fecha-vencimiento').style.display = 'none';
+    msg.innerHTML = '<p class="success">Miembro registrado con exito</p>';
+
+    renderLista();
+}
+
+// Admin: Corregir nombre
+function corregirNombre(telefono) {
+    var miembros = cargarMiembros();
+    var miembro = null;
+    for (var i = 0; i < miembros.length; i++) {
+        if (miembros[i].telefono === telefono) {
+            miembro = miembros[i];
+            break;
+        }
+    }
+
+    if (miembro) {
+        var nuevoNombre = prompt('✏️ Corregir nombre\nIngresa el nuevo nombre:', miembro.nombre);
+        if (nuevoNombre !== null && nuevoNombre.trim() !== '') {
+            miembro.nombre = nuevoNombre.trim();
+            guardarMiembros(miembros);
+            renderLista();
+            alert('✅ Nombre actualizado a: ' + miembro.nombre);
+        }
+    }
+}
+
+// Admin: Corregir telefono
+function corregirTelefono(telefonoActual) {
+    var miembros = cargarMiembros();
+    var miembro = null;
+    for (var i = 0; i < miembros.length; i++) {
+        if (miembros[i].telefono === telefonoActual) {
+            miembro = miembros[i];
+            break;
+        }
+    }
+
+    if (miembro) {
+        var nuevoTelefono = prompt('📱 Corregir telefono\nIngresa el nuevo numero:', miembro.telefono);
+        if (nuevoTelefono !== null && nuevoTelefono.trim() !== '' && /^\d+$/.test(nuevoTelefono)) {
+            var existe = miembros.some(m => m.telefono === nuevoTelefono);
+            if (existe) {
+                alert('❌ Este telefono ya esta registrado');
+                return;
+            }
+            miembro.telefono = nuevoTelefono.trim();
+            guardarMiembros(miembros);
+            renderLista();
+            alert('✅ Telefono actualizado a: ' + miembro.telefono);
+        } else if (nuevoTelefono !== null) {
+            alert('❌ Ingresa un numero valido (solo numeros)');
+        }
+    }
+}
+
+// Admin: Corregir coach
+function corregirCoach(telefono) {
+    var miembros = cargarMiembros();
+    var miembro = null;
+    for (var i = 0; i < miembros.length; i++) {
+        if (miembros[i].telefono === telefono) {
+            miembro = miembros[i];
+            break;
+        }
+    }
+
+    if (miembro) {
+        var nuevoCoach = prompt('👨‍🏫 Corregir coach\nIngresa el nuevo coach:', miembro.coach);
+        if (nuevoCoach !== null && nuevoCoach.trim() !== '') {
+            miembro.coach = nuevoCoach.trim();
+            guardarMiembros(miembros);
+            renderLista();
+            alert('✅ Coach actualizado a: ' + miembro.coach);
+        }
+    }
+}
+
+// Admin: Corregir plan
+function corregirPlan(telefono) {
+    var miembros = cargarMiembros();
+    var miembro = null;
+    for (var i = 0; i < miembros.length; i++) {
+        if (miembros[i].telefono === telefono) {
+            miembro = miembros[i];
+            break;
+        }
+    }
+
+    if (miembro) {
+        var nuevoPlan = prompt('📈 Corregir plan\nIngresa el nuevo plan:\n(elite, premium, basico_tonificar, basico_bajar, aumento_masa, solo_te, solo_entreno, producto_cerrado, detox, personalizado)', miembro.plan);
+        if (nuevoPlan !== null && nuevoPlan.trim() !== '') {
+            var planesValidos = ['elite', 'premium', 'basico_tonificar', 'basico_bajar', 'aumento_masa', 'solo_te', 'solo_entreno', 'producto_cerrado', 'detox', 'personalizado'];
+            if (planesValidos.includes(nuevoPlan.trim())) {
+                miembro.plan = nuevoPlan.trim();
+                if (miembro.plan !== 'personalizado') {
+                    miembro.fechaVencimiento = calcularVencimiento(DURACION_PLANES[miembro.plan]);
+                }
+                guardarMiembros(miembros);
+                renderLista();
+                alert('✅ Plan actualizado a: ' + miembro.plan);
+            } else {
+                alert('❌ Plan no válido. Usa uno de estos:\nelite, premium, basico_tonificar, basico_bajar, aumento_masa, solo_te, solo_entreno, producto_cerrado, detox, personalizado');
+            }
+        }
+    }
+}
+
+// Admin: Corregir fecha de inicio
+function corregirFechaInicio(telefono) {
+    var miembros = cargarMiembros();
+    var miembro = null;
+    for (var i = 0; i < miembros.length; i++) {
+        if (miembros[i].telefono === telefono) {
+            miembro = miembros[i];
+            break;
+        }
+    }
+
+    if (miembro) {
+        var nuevaFecha = prompt('📅 Corregir fecha de inicio\nFormato: AAAA-MM-DD', miembro.fechaInicio);
+        if (nuevaFecha && /^\d{4}-\d{2}-\d{2}$/.test(nuevaFecha)) {
+            miembro.fechaInicio = nuevaFecha;
+            if (miembro.plan !== 'personalizado') {
+                miembro.fechaVencimiento = calcularVencimiento(DURACION_PLANES[miembro.plan]);
+            }
+            guardarMiembros(miembros);
+            renderLista();
+            alert('✅ Fecha de inicio actualizada a: ' + miembro.fechaInicio);
+        } else if (nuevaFecha !== null) {
+            alert('❌ Formato de fecha invalido. Usa AAAA-MM-DD');
+        }
+    }
+}
+
+// Admin: Corregir foto
+function corregirFoto(telefono) {
+    var miembros = cargarMiembros();
+    var miembro = null;
+    for (var i = 0; i < miembros.length; i++) {
+        if (miembros[i].telefono === telefono) {
+            miembro = miembros[i];
+            break;
+        }
+    }
+
+    if (miembro) {
+        var nuevaFoto = prompt('🖼️ Corregir foto\nIngresa la nueva URL de la foto:', miembro.foto || '');
+        if (nuevaFoto !== null) {
+            miembro.foto = nuevaFoto.trim();
+            guardarMiembros(miembros);
+            renderLista();
+            alert('✅ Foto actualizada');
+        }
+    }
+}
+
+// Admin: Ver historial de asistencias
+function verHistorial(telefono) {
+    var asistencias = cargarAsistencias();
+    var miembro = null;
+    for (var i = 0; i < asistencias.length; i++) {
+        if (asistencias[i].telefono === telefono) {
+            miembro = asistencias[i];
+            break;
+        }
+    }
+
+    var historial = asistencias.filter(a => a.telefono === telefono);
+    var html = '<div class="historial-container"><h4>Historial de asistencias para ' + telefono + '</h4>';
+    if (historial.length === 0) {
+        html += '<p>No hay registros de asistencia</p>';
+    } else {
+        for (var j = 0; j < historial.length; j++) {
+            html += '<div class="historial-item">' + historial[j].fecha + '</div>';
+        }
+    }
+    html += '</div>';
+    var msgDiv = document.getElementById('mensaje-cliente');
+    msgDiv.innerHTML = html;
+}
+
+// Admin: Renovar membresia con clave (SOLO ESTA FUNCION)
+function renovarMembresiaConClave(telefono) {
+    var clave = prompt('🔒 Renovar membresia\nIngresa la clave secreta:');
+    if (clave === CLAVE_RENOVACION) {
+        var miembros = cargarMiembros();
+        var miembro = null;
+        for (var i = 0; i < miembros.length; i++) {
+            if (miembros[i].telefono === telefono) {
+                miembro = miembros[i];
+                break;
+            }
+        }
+
+        if (miembro) {
+            var nuevaFecha = prompt('📅 Ingresar nueva fecha de vencimiento\nFormato: AAAA-MM-DD', miembro.fechaVencimiento);
+            if (nuevaFecha && /^\d{4}-\d{2}-\d{2}$/.test(nuevaFecha)) {
+                miembro.fechaVencimiento = nuevaFecha;
+                guardarMiembros(miembros);
+                renderLista();
+                alert('✅ Membresia renovada hasta: ' + miembro.fechaVencimiento);
+            } else if (nuevaFecha !== null) {
+                alert('❌ Formato de fecha invalido. Usa AAAA-MM-DD');
+            }
+        }
+    } else {
+        alert('❌ Clave incorrecta');
+    }
+}
+
+// Admin: Editar fecha (mantenido por si lo necesitas)
+function editarFechaVencimiento(telefono, fechaActual) {
+    var nuevaFecha = prompt('Editar fecha de vencimiento\nFormato: AAAA-MM-DD', fechaActual);
+    if (nuevaFecha && /^\d{4}-\d{2}-\d{2}$/.test(nuevaFecha)) {
+        var miembros = cargarMiembros();
+        var miembro = null;
+        for (var i = 0; i < miembros.length; i++) {
+            if (miembros[i].telefono === telefono) {
+                miembro = miembros[i];
+                break;
+            }
+        }
+        if (miembro) {
+            miembro.fechaVencimiento = nuevaFecha;
+            guardarMiembros(miembros);
+            renderLista();
+            alert('Fecha de vencimiento actualizada');
+        }
+    } else if (nuevaFecha !== null) {
+        alert('Formato de fecha invalido. Usa AAAA-MM-DD');
+    }
+}
+
+// Admin: Enviar WhatsApp
+function enviarWhatsApp(telefono, nombre, fechaVencimiento) {
+    var telLimpio = telefono.replace(/\D/g, '');
+    var mensaje = 'Hola ' + nombre + '! Tu membresia en La Base CrossFit vencio el ' + fechaVencimiento + '. Te gustaria renovar tu plan y seguir entrenando? Responde a este mensaje y te ayudo con gusto.';
+    var mensajeCodificado = encodeURIComponent(mensaje);
+    window.open('https://wa.me/57' + telLimpio + '?text=' + mensajeCodificado, '_blank');
+}
+
+// Admin: Exportar a CSV
+function exportarCSV() {
+    var miembros = cargarMiembros();
+    if (miembros.length === 0) {
+        alert('No hay miembros para exportar');
+        return;
+    }
+
+    var csv = 'Nombre,Telefono,Codigo Huella,Coach,Plan,Fecha Inicio,Vence,Foto\n';
+    for (var i = 0; i < miembros.length; i++) {
+        var m = miembros[i];
+        var planNombre = NOMBRES_PLANES[m.plan] || m.plan;
+        csv += '"' + m.nombre + '",' + m.telefono + ',"' + (m.codigoHuella || '') + '","' + m.coach + '","' + planNombre + '",' + m.fechaInicio + ',' + m.fechaVencimiento + ',"' + m.foto + '"\n';
+    }
+
+    var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.setAttribute('href', url);
+    a.setAttribute('download', 'miembros_crossfit_' + hoy() + '.csv');
+    a.click();
+    URL.revokeObjectURL(url);
+}
+
+// Admin: Renderizar lista
+function renderLista() {
+    var miembros = cargarMiembros();
+    var listaDiv = document.getElementById('lista-miembros');
+    if (miembros.length === 0) {
+        listaDiv.innerHTML = '<p>No hay miembros registrados</p>';
+        return;
+    }
+
+    var html = '<div style="margin-bottom:15px;"><strong>Respaldos disponibles:</strong><br>';
+    var clavesRespaldo = Object.keys(localStorage).filter(k => k.startsWith('respaldo_')).sort().reverse();
+    if (clavesRespaldo.length > 0) {
+        for (var i = 0; i < clavesRespaldo.length; i++) {
+            var clave = clavesRespaldo[i];
+            var fecha = clave.replace('respaldo_', '');
+            html += '<button onclick="restaurarRespaldo(\'' + fecha + '\')" style="margin:2px;padding:5px;font-size:12px;">' + fecha + '</button> ';
+        }
+    } else {
+        html += '<span>No hay respaldos</span>';
+    }
+    html += '</div>';
+
+    for (var j = 0; j < miembros.length; j++) {
+        var m = miembros[j];
+        var planNombre = NOMBRES_PLANES[m.plan] || m.plan;
+        var tieneValoracion = m.valoracion ? 'SI' : 'NO';
+        var fotoHTML = m.foto ? '<img src="' + m.foto + '" class="foto-perfil" onerror="this.style.display=\'none\'">' : '';
+        var claseVencido = estaVencido(m.fechaVencimiento) ? 'vencido' : 'activo';
+        var esVencido = estaVencido(m.fechaVencimiento);
+
+        html += `
+          <div class="miembro ${claseVencido}">
+            ${fotoHTML}
+            <div class="datos-miembro">
+              <strong>${m.nombre}</strong><br>
+              Telefono: ${m.telefono}<br>
+              ${m.codigoHuella ? 'Codigo huella: ' + m.codigoHuella + '<br>' : ''}
+              Coach: ${m.coach}<br>
+              Plan: ${planNombre}<br>
+              Vence: ${m.fechaVencimiento}<br>
+              Valoracion: ${tieneValoracion}
+            </div>
+            <div class="acciones">
+              <button class="renovar-con-clave" onclick="renovarMembresiaConClave('${m.telefono}')">🔒 Renovar con clave</button>
+              <button class="renovar" onclick="editarFechaVencimiento('${m.telefono}', '${m.fechaVencimiento}')">Editar fecha</button>
+              <button class="corregir-nombre" onclick="corregirNombre('${m.telefono}')">✏️ Corregir nombre</button>
+              <button class="corregir-telefono" onclick="corregirTelefono('${m.telefono}')">📱 Corregir telefono</button>
+              <button class="corregir-coach" onclick="corregirCoach('${m.telefono}')">👨‍🏫 Corregir coach</button>
+              <button class="corregir-plan" onclick="corregirPlan('${m.telefono}')">📈 Corregir plan</button>
+              <button class="corregir-fecha-inicio" onclick="corregirFechaInicio('${m.telefono}')">📅 Corregir fecha inicio</button>
+              <button class="corregir-foto" onclick="corregirFoto('${m.telefono}')">🖼️ Corregir foto</button>
+              <button class="ver-historial" onclick="verHistorial('${m.telefono}')">📋 Ver historial</button>
+              ${esVencido ? '<button class="whatsapp" onclick="enviarWhatsApp(\'' + m.telefono + '\', \'' + m.nombre + '\', \'' + m.fechaVencimiento + '\')">WhatsApp</button>' : ''}
+            </div>
+          </div>
+        `;
+    }
+    listaDiv.innerHTML = html;
+}
+
+// Inicializar
+document.getElementById('telefono-cliente').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') {
+        e.preventDefault();
+        registrarEntradaCliente();
+    }
+});
+</script>
+</body>
+</html>
